@@ -187,18 +187,18 @@ And you can remove from a list by doing:
 
 ```MODE <channel> -<mode> <item>```
 
-* ```+b```
+* ```+b```, bans
 
     This maintains the channel ban list. A user on this list will not be able to join the channel. Or if they are already in the channel, they will not be able to speak or change nick. Unless they are also voice or higher.
 
-* ```+e```
+* ```+e```, exempts
 
     This maintains the channel exemptions list. Users in this list will not be subject to either ```+b``` or ```+q```.
 
-* ```+I```
+* ```+I```, invite-exempts (invex)
 
     This maintains the channel invite exemptions list. Users in this list will be able to join the channel even if the channel has mode ```+i```, and they were not invited.
 
-* ```+q```
+* ```+q```, quiets
 
     This maintains the channel quiet list. Users in this list will not be able to speak or change nick. Unless they are also voice or higher.
