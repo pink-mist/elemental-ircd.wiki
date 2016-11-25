@@ -2,6 +2,10 @@
 
 ##Regular user modes
 
+* ```+C```, no ctcps
+
+    Users with the ```+C``` mode will not recieve any ```CTCP``` messages other than ```ACTION```.
+
 * ```+D```, deaf
 
     Users with the ```+D``` umode set will not receive messages sent to channels. Joins, parts, topic changes, mode changes, etc are received as normal, as are private messages.
@@ -16,9 +20,17 @@
 
     Support of this umode is indicated by the ```CALLERID``` token in ```RPL_ISUPPORT (005)```; the optional parameter indicates the letter of the umode, otherwise ```+g```.
 
+* ```+G```, soft caller id
+
+    Like ```+g```, but anyone in a common channel with you is implicitly on your whitelist.
+
 * ```+i```, invisible
 
     Invisible users do not show up in ```WHO``` and ```NAMES``` unless you can see them.
+
+* ```+I```, invisible channels
+
+    Prevents non-opers from seeing your channel list in a ```WHOIS``` query.
 
 * ```+Q```, disable forwarding
 
@@ -30,6 +42,10 @@
 
     Opers and accepted users (like in ```+g```) are exempt. Unlike ```+g```, the target user is not notified of failed messages.
 
+* ```+V```, no invites
+
+    This mode prevents you from recieving invites.
+
 * ```+w```, receive wallops
 
     Users with the ```+w``` umode set will receive ```WALLOPS``` messages sent by opers. Opers with ```+w``` additionally receive ```WALLOPS``` sent by servers (e.g. remote ```CONNECT```, remote ```SQUIT```, various severe misconfigurations, many services packages).
@@ -37,6 +53,16 @@
 * ```+Z```, ssl user
 
     This umode is set on clients connected via SSL/TLS. It cannot be set or unset after initial connection.
+
+* ```+W```, web user
+
+    This umode is set on web-clients. It cannot be set or unset after initial connection.
+
+* ```+x```, cloaked host
+
+    This umode is only available if the ```ip_cloaking.so``` extension is loaded.
+
+    This umode is set on a client with a cloaked host.
 
 ##Oper user modes
 
@@ -53,6 +79,10 @@
 * ```+o```, operator
 
     This indicates global operator status.
+
+* ```+p```, override
+
+    This umode gives you implicit operator access in all channels. Needs the ```oper:override``` privilege.
 
 * ```+s```, receive server notices
 
@@ -71,6 +101,10 @@
     This umode grants various features useful for services. For example, clients with this umode cannot be kicked or deopped on channels, can send to any channel, do not show channels in ```WHOIS```, can be the target of services aliases and do not appear in ```/stats p```. No server notices are sent for hostname changes by services clients; server notices about kills are sent to ```snomask``` ```+k``` instead of ```+s```.
 
     The exact effects of this umode are variable; no user or oper on an actual charybdis server can set it.
+
+* ```+B```, bot
+
+    Marks you as a bot in ```WHOIS```.
 
 ##Server notice masks (```snomask```)
 
