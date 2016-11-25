@@ -187,6 +187,8 @@ And you can remove from a list by doing:
 
 ```MODE <channel> -<mode> <item>```
 
+For more details about what ```item``` above can look like, see the ```extbans``` documentation.
+
 * ```+b```, bans
 
     This maintains the channel ban list. A user on this list will not be able to join the channel. Or if they are already in the channel, they will not be able to speak or change nick. Unless they are also voice or higher.
